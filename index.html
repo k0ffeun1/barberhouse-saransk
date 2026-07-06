@@ -103,7 +103,7 @@
       border-bottom: 1px solid var(--border);
     }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 86px; }
-    .logo { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+    .logo { display: flex; flex-direction: column; align-items: center; gap: 5px; }
     .logo .word {
       font-family: var(--font-head); font-weight: 800; font-size: 24px;
       text-transform: uppercase; letter-spacing: 0.05em; line-height: 1;
@@ -126,6 +126,7 @@
       transition: right 0.25s ease-out;
     }
     .nav a:hover { color: var(--accent); }
+    .nav a.active { color: var(--accent); }
     .nav a:hover::after, .nav a.active::after { right: 0; }
     .burger { display: none; background: none; border: none; width: 46px; height: 46px; align-items: center; justify-content: center; }
     .burger svg { width: 28px; height: 28px; stroke: var(--text); fill: none; stroke-width: 2; stroke-linecap: round; }
@@ -368,13 +369,13 @@
         <span class="word">Барберхаус</span>
         <span class="badge">barbershop</span>
       </a>
-      <nav class="nav" aria-label="Основная навигация">
-        <a href="#" class="active">Главная</a>
-        <a href="#services">Услуги</a>
-        <a href="#barbers">Барберы</a>
-        <a href="#prices">Цены</a>
-        <a href="#reviews">Отзывы</a>
-        <a href="#contact">Контакты</a>
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#" class="active" data-section="hero">Главная</a>
+        <a href="#services" data-section="services">Услуги</a>
+        <a href="#barbers" data-section="barbers">Барберы</a>
+        <a href="#prices" data-section="prices">Цены</a>
+        <a href="#reviews" data-section="reviews">Отзывы</a>
+        <a href="#contact" data-section="contact">Контакты</a>
       </nav>
       <div style="display: flex; align-items: center; gap: 14px;">
         <a href="https://dikidi.net/ru/profile/barberxaus_barbershop_1038934" target="_blank" rel="noopener" class="btn">
@@ -398,7 +399,7 @@
   </div>
 
   <!-- ===== Hero ===== -->
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="container">
       <div class="hero-grid">
         <div>
@@ -507,7 +508,6 @@
             <div class="barber reveal">
               <div class="barber-ava"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Барбер Азиз" loading="lazy"></div>
               <div><h3>Азиз</h3><div class="role">Топ-барбер</div></div>
-              <div class="exp">чаще всех в отзывах</div>
             </div>
             <div class="barber reveal">
               <div class="barber-ava"><img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Барбер Махмут" loading="lazy"></div>
@@ -566,7 +566,6 @@
           <div class="price-row"><span>Коррекция бровей</span><span class="dots"></span><span class="val">от 400 ₽</span></div>
         </div>
       </div>
-      <p class="price-note reveal">Итоговая стоимость зависит от длины и сложности — мастер назовёт её до начала работы. Оплата наличными и картой.</p>
     </div>
   </section>
 
@@ -694,6 +693,21 @@
       mobileMenu.classList.remove('open');
       burger.setAttribute('aria-expanded', 'false');
     }));
+
+    // Скроллспай: подсветка пункта меню по текущему блоку
+    const navLinks = document.querySelectorAll('#mainNav a[data-section]');
+    const spySections = [...navLinks].map(a => document.getElementById(a.dataset.section)).filter(Boolean);
+    function updateNav() {
+      const probe = window.scrollY + window.innerHeight * 0.35;
+      let current = spySections[0];
+      for (const sec of spySections) {
+        if (sec.offsetTop <= probe) current = sec;
+      }
+      navLinks.forEach(a => a.classList.toggle('active', a.dataset.section === current.id));
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    window.addEventListener('resize', updateNav);
+    updateNav();
 
     // Reveal при скролле
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
