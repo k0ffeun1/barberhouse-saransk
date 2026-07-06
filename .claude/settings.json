@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:dikidi.net)",
+      "WebFetch(domain:yandex.ru)",
+      "WebFetch(domain:2gis.ru)",
+      "WebFetch(domain:yandex.eu)",
+      "WebFetch(domain:vk.com)",
+      "WebFetch(domain:yandex.com)",
+      "PowerShell(Start-Process \"s:\\\\��ࡥ����\\\\index.html\")",
+      "PowerShell(Start-Process \"s:\\\\��ࡥ����\\\\docs\\\\brandbook.html\")",
+      "Bash(git init *)"
+    ]
+  }
+}

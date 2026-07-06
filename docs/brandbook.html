@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Барберхаус — Брендбук v2.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F4EFE4;
+      --paper-2: #ECE4D4;
+      --card: #FBF8F0;
+      --ink: #211B14;
+      --ink-soft: #6B6152;
+      --oxblood: #8E2430;
+      --oxblood-dark: #6E1B25;
+      --brass: #A5801E;
+      --rule: #CBBFA6;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--paper); color: var(--ink);
+      font-family: 'Roboto', sans-serif; font-size: 16px; line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; line-height: 1.12; font-weight: 600; }
+    a { color: var(--oxblood); text-decoration: none; border-bottom: 1px solid currentColor; }
+
+    .pole {
+      height: 8px;
+      background: repeating-linear-gradient(-45deg,
+        var(--oxblood) 0 14px, var(--paper) 14px 28px, #27405E 28px 42px, var(--paper) 42px 56px);
+    }
+
+    .cover { padding: 96px 0 84px; border-bottom: 2px solid var(--ink); }
+    .cover .tag {
+      display: inline-block; font-family: 'Oswald', sans-serif; font-weight: 600;
+      font-size: 13px; text-transform: uppercase; letter-spacing: .24em;
+      border: 1.5px solid var(--ink-soft); color: var(--ink-soft);
+      padding: 6px 16px; margin-bottom: 30px;
+    }
+    .cover h1 { font-size: clamp(38px, 7vw, 72px); font-weight: 700; }
+    .cover h1 em { font-style: normal; color: var(--oxblood); }
+    .cover p { color: var(--ink-soft); margin-top: 16px; font-size: 18px; max-width: 560px; }
+
+    section { padding: 68px 0; border-bottom: 2px solid var(--ink); }
+    .sec-num {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 600;
+      color: var(--oxblood); letter-spacing: .22em; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .sec-num::before { content: ''; width: 34px; height: 2px; background: var(--oxblood); }
+    h2 { font-size: clamp(24px, 3.6vw, 36px); margin-bottom: 14px; }
+    .lead { color: var(--ink-soft); max-width: 640px; margin-bottom: 38px; }
+
+    .card { background: var(--card); border: 2px solid var(--ink); padding: 26px 28px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+    .value-chip {
+      display: inline-block; background: var(--card); border: 1.5px solid var(--ink);
+      padding: 7px 16px; font-family: 'Oswald', sans-serif; font-weight: 500;
+      text-transform: uppercase; letter-spacing: .06em; font-size: 13.5px;
+      margin: 0 8px 10px 0;
+    }
+    .tone-list { list-style: none; margin-top: 6px; }
+    .tone-list li { padding: 10px 0 10px 28px; position: relative; color: var(--ink-soft); border-bottom: 2px dotted var(--rule); }
+    .tone-list li:last-child { border-bottom: none; }
+    .tone-list li::before {
+      content: ''; position: absolute; left: 2px; top: 19px;
+      width: 9px; height: 9px; background: var(--oxblood);
+    }
+    .slogan { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 19px; font-weight: 600; padding: 20px 24px; }
+    .slogan small { display: block; font-family: 'Roboto', sans-serif; text-transform: none; font-weight: 400; color: var(--ink-soft); font-size: 13px; margin-top: 6px; letter-spacing: .06em; }
+
+    /* Logo */
+    .logo-demo {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      min-height: 180px; margin-bottom: 20px;
+      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(26px, 4.6vw, 44px);
+      text-transform: uppercase; letter-spacing: .04em;
+    }
+    .logo-demo em { font-style: normal; color: var(--oxblood); }
+    .logo-demo .pole-dot {
+      width: 22px; height: 42px; border: 2px solid currentColor; border-radius: 11px;
+      background: repeating-linear-gradient(-45deg, var(--oxblood) 0 6px, var(--paper) 6px 12px);
+      flex-shrink: 0;
+    }
+    .logo-light { background: var(--card); border: 2px solid var(--ink); }
+    .logo-dark { background: var(--ink); color: var(--paper); border: 2px solid var(--ink); }
+    .logo-rules { color: var(--ink-soft); font-size: 14.5px; }
+    .logo-rules b { color: var(--ink); }
+
+    /* Colors */
+    .swatch { border: 2px solid var(--ink); overflow: hidden; }
+    .swatch .chip { height: 100px; position: relative; border-bottom: 2px solid var(--ink); }
+    .swatch .chip .hex {
+      position: absolute; bottom: 8px; left: 12px;
+      font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .04em;
+      background: var(--card); border: 1.5px solid var(--ink);
+      padding: 2px 9px; color: var(--ink);
+    }
+    .swatch .meta { background: var(--card); padding: 12px 15px; }
+    .swatch .meta .name { font-family: 'Oswald', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; font-size: 14px; }
+    .swatch .meta .role { color: var(--ink-soft); font-size: 13.5px; margin-top: 2px; }
+    .contrast-note {
+      margin-top: 26px; padding: 15px 20px;
+      background: var(--card); border: 2px solid var(--ink); border-left: 8px solid var(--brass);
+      font-size: 14.5px; font-weight: 500;
+    }
+    .pattern-demo { margin-top: 28px; }
+    .pattern-demo p { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 12px; }
+    .pattern-demo b { color: var(--ink); }
+
+    /* Typography */
+    .type-demo { padding: 30px 28px; margin-bottom: 20px; }
+    .type-demo .font-name {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Oswald', sans-serif; font-size: 12.5px; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--oxblood); font-weight: 600; margin-bottom: 14px;
+    }
+    .type-demo .font-name::before { content: ''; width: 24px; height: 2px; background: var(--oxblood); }
+    .type-demo .sample-display { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: clamp(26px, 4.4vw, 42px); font-weight: 700; }
+    .type-demo .sample-body { font-size: 17px; color: var(--ink-soft); max-width: 560px; }
+    .type-scale { width: 100%; border-collapse: collapse; }
+    .type-scale td { padding: 14px 16px; border-bottom: 2px dotted var(--rule); vertical-align: middle; }
+    .type-scale tr:last-child td { border-bottom: none; }
+    .type-scale td:first-child { color: var(--ink-soft); font-size: 13.5px; white-space: nowrap; }
+    .type-scale .t-display { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 36px; font-weight: 700; }
+    .type-scale .t-h2 { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 26px; font-weight: 600; }
+    .type-scale .t-h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 19px; font-weight: 600; }
+    .type-scale .t-body { font-size: 16.5px; }
+    .type-scale .t-small { font-size: 14px; color: var(--ink-soft); }
+    .type-scale .t-kicker { font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--oxblood); font-weight: 600; }
+
+    /* Components */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--oxblood); color: var(--paper);
+      border: 2px solid var(--oxblood);
+      padding: 12px 28px; min-height: 48px;
+      font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 15px;
+      text-transform: uppercase; letter-spacing: .08em; cursor: pointer;
+      transition: background .2s ease-out;
+    }
+    .btn:hover { background: var(--oxblood-dark); border-color: var(--oxblood-dark); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+    .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+    .comp-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 24px; }
+    .menu-item { display: flex; align-items: baseline; gap: 8px; padding: 10px 0; font-size: 15px; }
+    .menu-item .dots { flex: 1; border-bottom: 2px dotted var(--rule); transform: translateY(-4px); }
+    .menu-item .val { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 15px; white-space: nowrap; }
+    .stamp-demo {
+      width: 190px; height: 190px; border-radius: 50%;
+      border: 2.5px solid var(--ink); outline: 2.5px solid var(--ink); outline-offset: 5px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      transform: rotate(6deg); background: var(--card); margin: 8px auto;
+    }
+    .stamp-demo .score { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 48px; line-height: 1; color: var(--oxblood); }
+    .stamp-demo .stars { color: var(--brass); font-size: 16px; letter-spacing: 3px; }
+    .stamp-demo .cap { font-family: 'Oswald', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-soft); max-width: 130px; text-align: center; line-height: 1.4; margin-top: 4px; }
+
+    /* Structure */
+    .structure { list-style: none; counter-reset: sec; border: 2px solid var(--ink); background: var(--card); margin-top: 32px; }
+    .structure li {
+      counter-increment: sec; position: relative;
+      padding: 16px 18px 16px 66px; border-bottom: 2px solid var(--ink);
+    }
+    .structure li:last-child { border-bottom: none; }
+    .structure li::before {
+      content: counter(sec, decimal-leading-zero);
+      position: absolute; left: 20px; top: 50%; transform: translateY(-50%);
+      font-family: 'Oswald', sans-serif; font-weight: 700; color: var(--brass); font-size: 17px;
+    }
+    .structure b { display: block; font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+    .structure span { color: var(--ink-soft); font-size: 14px; }
+
+    .contact-table { width: 100%; border-collapse: collapse; }
+    .contact-table td { padding: 13px 16px; border-bottom: 2px dotted var(--rule); }
+    .contact-table tr:last-child td { border-bottom: none; }
+    .contact-table td:first-child { color: var(--ink-soft); width: 180px; font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+
+    footer { padding: 40px 0 52px; color: var(--ink-soft); font-size: 14px; }
+
+    @media (max-width: 760px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      section { padding: 52px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pole" aria-hidden="true"></div>
+
+  <div class="cover">
+    <div class="container">
+      <div class="tag">Брендбук · v2.0 · 06.07.2026</div>
+      <h1>Барбер<em>хаус</em></h1>
+      <p>Барбершоп в Саранске, ул. Терешковой, 16. С 2015 года. Рейтинг 5.0★ на Яндекс.Картах — 370 оценок. Визуальная идея: винтажная вывеска и печатный постер.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="sec-num">01 · Суть бренда</div>
+      <h2>Ремесло, а не мода</h2>
+      <p class="lead">Не однодневка, а место, куда ходят годами: стаж с 2015-го и лучший рейтинг в нише в городе. Бумага, чернила, чёткие рамки — честность вместо глянца.</p>
+      <div style="margin-bottom: 28px;">
+        <span class="value-chip">Мастерство и стаж</span>
+        <span class="value-chip">Уважение к времени</span>
+        <span class="value-chip">Мужской клуб</span>
+        <span class="value-chip">Честные цены</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="font-size: 16px; margin-bottom: 10px;">Тон коммуникации</h3>
+          <ul class="tone-list">
+            <li>Спокойный, уверенный, по-мужски немногословный</li>
+            <li>На «вы», без панибратства, но тепло</li>
+            <li>Конкретика: цены, время, имена мастеров</li>
+            <li>Без «премиум-люкс» пафоса и без сленга «бро, го стричься»</li>
+          </ul>
+        </div>
+        <div>
+          <div class="card slogan" style="margin-bottom: 16px;">«Мужская стрижка — это ремесло»<small>основной слоган</small></div>
+          <div class="card slogan" style="margin-bottom: 16px;">«Стрижёмся здесь с 2015 года»<small>вариант</small></div>
+          <div class="card slogan">«Классика, которая всегда к лицу»<small>вариант</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-num">02 · Логотип</div>
+      <h2>Текстовый знак с капсулой</h2>
+      <p class="lead">«Барбер» — чернилами, «хаус» — бордовым. Слева — капсула-столбик барбер-пола. Oswald 700, капс.</p>
+      <div class="grid-2">
+        <div class="logo-demo logo-light"><span class="pole-dot" aria-hidden="true"></span>Барбер<em>хаус</em></div>
+        <div class="logo-demo logo-dark"><span class="pole-dot" aria-hidden="true"></span>Барбер<em>хаус</em></div>
+      </div>
+      <p class="logo-rules"><b>Минимальный размер:</b> 22px по высоте текста · <b>Охранное поле:</b> ширина капсулы со всех сторон · <b>Нельзя:</b> растягивать, наклонять, менять цвета местами, убирать капсулу на носителях крупнее визитки.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-num">03 · Цвет</div>
+      <h2>Бумага, чернила, барбер-пол</h2>
+      <p class="lead">Тёплый светлый фон вместо привычного «тёмного барбершопа» — выделяет среди конкурентов и отлично читается. Акценты — из столбика барбер-пола: бордо и индиго, плюс латунь.</p>
+      <div class="grid-3">
+        <div class="swatch"><div class="chip" style="background:#F4EFE4;"><span class="hex">#F4EFE4</span></div><div class="meta"><div class="name">Бумага</div><div class="role">фон основной</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#ECE4D4;"><span class="hex">#ECE4D4</span></div><div class="meta"><div class="name">Бумага тёмная</div><div class="role">чередование секций</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#FBF8F0;"><span class="hex">#FBF8F0</span></div><div class="meta"><div class="name">Светлая бумага</div><div class="role">карточки</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#211B14;"><span class="hex">#211B14</span></div><div class="meta"><div class="name">Чернила</div><div class="role">текст, рамки 2px, тёмные блоки</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#6B6152;"><span class="hex">#6B6152</span></div><div class="meta"><div class="name">Сепия</div><div class="role">вторичный текст</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#8E2430;"><span class="hex">#8E2430</span></div><div class="meta"><div class="name">Бордо</div><div class="role">акцент / CTA / цены</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#6E1B25;"><span class="hex">#6E1B25</span></div><div class="meta"><div class="name">Тёмное бордо</div><div class="role">hover акцента</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#A5801E;"><span class="hex">#A5801E</span></div><div class="meta"><div class="name">Латунь</div><div class="role">звёзды, нумерация, детали</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#27405E;"><span class="hex">#27405E</span></div><div class="meta"><div class="name">Индиго</div><div class="role">только лента барбер-пола</div></div></div>
+      </div>
+      <div class="contrast-note">✓ Контраст проверен: #211B14 на #F4EFE4 ≈ 13:1 · #6B6152 ≈ 5:1 · #8E2430 ≈ 7:1 — все пары ≥ 4.5:1 (WCAG AA)</div>
+      <div class="pattern-demo">
+        <p><b>Фирменный паттерн — лента барбер-пола.</b> Диагональ бордо / бумага / индиго. Рамка страницы, разделители, маркеры. Только декор.</p>
+        <div class="pole" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-num">04 · Типографика</div>
+      <h2>Oswald + Roboto</h2>
+      <p class="lead">Oswald — конденсированный плакатный гротеск для заголовков, лого и кнопок (всегда капс). Roboto — нейтральный текст. Оба с полной кириллицей.</p>
+      <div class="card type-demo">
+        <div class="font-name">Oswald · заголовки, лого, кнопки</div>
+        <div class="sample-display">Стрижка и борода</div>
+      </div>
+      <div class="card type-demo">
+        <div class="font-name">Roboto · текст и интерфейс</div>
+        <p class="sample-body">Запишитесь онлайн или по телефону — мастер встретит вас кофе, обсудит форму и приступит к работе. Среднее время стрижки — 45 минут.</p>
+      </div>
+      <div class="card" style="padding: 8px 4px;">
+        <table class="type-scale">
+          <tr><td>display · 42–86px</td><td class="t-display">Барберхаус</td></tr>
+          <tr><td>h2 · 30–48px</td><td class="t-h2">Заголовок секции</td></tr>
+          <tr><td>h3 · 18–22px</td><td class="t-h3">Строка услуги</td></tr>
+          <tr><td>body · 16–17px</td><td class="t-body">Основной текст, line-height 1.65</td></tr>
+          <tr><td>small · 13–14px</td><td class="t-small">Подписи и примечания</td></tr>
+          <tr><td>kicker · 14px</td><td class="t-kicker">— Надзаголовок секции</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-num">05 · Компоненты</div>
+      <h2>Печатный постер</h2>
+      <p class="lead">Прямые углы, рамки 2px чернилами, никаких теней и размытий. Прайс — дотированные строки, как меню. Штамп рейтинга — с лёгким поворотом.</p>
+      <div class="comp-row">
+        <button class="btn">Записаться онлайн</button>
+        <button class="btn btn-ghost">Позвонить</button>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="font-size: 17px; border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 8px;">Стрижки</h3>
+          <div class="menu-item"><span>Мужская стрижка</span><span class="dots"></span><span class="val">от 1 000 ₽</span></div>
+          <div class="menu-item"><span>Стрижка + борода</span><span class="dots"></span><span class="val">от 1 600 ₽</span></div>
+          <div class="menu-item"><span>Отец + сын</span><span class="dots"></span><span class="val">от 1 600 ₽</span></div>
+        </div>
+        <div class="card" style="display: flex; align-items: center; justify-content: center;">
+          <div class="stamp-demo" role="img" aria-label="Рейтинг 5.0 на Яндекс.Картах">
+            <div class="score">5.0</div>
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <div class="cap">Яндекс · 370 оценок</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-num">06 · Структура сайта</div>
+      <h2>Лендинг, одна страница</h2>
+      <ol class="structure">
+        <li><b>Hero</b><span>плакатный заголовок + штамп 5.0★ + факты в раме</span></li>
+        <li><b>Бегущая строка</b><span>перечень услуг на чернильной ленте</span></li>
+        <li><b>Услуги</b><span>нумерованные строки-позиции с ценой «от»</span></li>
+        <li><b>Цены</b><span>три «меню»: Стрижки / Борода и бритьё / Уход</span></li>
+        <li><b>Почему мы</b><span>сетка 2×2 в общей раме</span></li>
+        <li><b>Мастера</b><span>Азиз, Махмут, Шых, Гурбан — фото от владельца</span></li>
+        <li><b>Этапы</b><span>инверсный чернильный блок, 4 шага</span></li>
+        <li><b>Отзывы</b><span>5.0★ Яндекс · 4.9★ 2ГИС + цитаты</span></li>
+        <li><b>Контакты</b><span>карточка + Яндекс.Карта, футер на чернилах</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section style="border-bottom: none;">
+    <div class="container">
+      <div class="sec-num">07 · Контакты</div>
+      <h2>Данные для сайта</h2>
+      <div class="card" style="margin-top: 28px; padding: 8px 6px;">
+        <table class="contact-table">
+          <tr><td>Телефон</td><td><a href="tel:+79022314166">+7 (902) 231-41-66</a></td></tr>
+          <tr><td>Адрес</td><td>г. Саранск, ул. Терешковой, 16 (вход с торца)</td></tr>
+          <tr><td>График</td><td>Ежедневно с 09:00 <span style="color: var(--ink-soft);">(закрытие — уточнить)</span></td></tr>
+          <tr><td>ВКонтакте</td><td><a href="https://vk.com/club219708267">vk.com/club219708267</a></td></tr>
+          <tr><td>Запись</td><td><a href="https://dikidi.net/ru/profile/barberxaus_barbershop_1038934">Dikidi</a></td></tr>
+          <tr><td>Email</td><td><a href="mailto:barberhouse.saransk@gmail.com">barberhouse.saransk@gmail.com</a></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">Барберхаус · брендбук v2.0 · 06.07.2026 · Саранск</div>
+  </footer>
+
+  <div class="pole" aria-hidden="true"></div>
+
+</body>
+</html>
