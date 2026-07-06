@@ -141,7 +141,13 @@
     .mobile-menu a:last-child { border-bottom: none; color: var(--accent); font-weight: 700; }
 
     /* ===== Hero ===== */
-    .hero { padding: 64px 0 60px; border-top: none; }
+    .hero {
+      border-top: none;
+      min-height: calc(100dvh - 86px);
+      display: flex; align-items: center;
+      padding: 40px 0;
+    }
+    .hero .container { width: 100%; }
     .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
     .hero-kicker {
       display: inline-flex; align-items: center; gap: 12px;
@@ -212,13 +218,13 @@
     /* ===== Услуги ===== */
     .svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
     .svc-card {
-      display: flex; gap: 20px; align-items: flex-start;
+      display: block;
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card);
       padding: 28px 26px;
       transition: border-color 0.25s ease-out, transform 0.25s ease-out;
+      cursor: pointer;
     }
     .svc-card:hover { border-color: rgba(210,114,46,.55); transform: translateY(-3px); }
-    .svc-card .icon { width: 46px; height: 46px; color: var(--accent); stroke-width: 1.4; margin-top: 2px; }
     .svc-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
     .svc-card p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
     .svc-price { font-family: var(--font-head); font-weight: 700; font-size: 15px; color: var(--accent); }
@@ -398,7 +404,7 @@
         <div>
           <div class="hero-kicker">Место, где создают стиль</div>
           <h1>Больше, чем просто стрижка</h1>
-          <p class="lead">Мужской стиль, внимание к деталям и атмосфера, в которую хочется возвращаться. В Саранске — с 2015 года.</p>
+          <p class="lead">Мужской стиль, внимание к деталям и атмосфера, в которую хочется возвращаться.</p>
           <div class="hero-cta">
             <a href="https://dikidi.net/ru/profile/barberxaus_barbershop_1038934" target="_blank" rel="noopener" class="btn">
               <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
@@ -406,7 +412,7 @@
             </a>
             <div class="hero-hours">
               <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-              <div><span>Ежедневно</span><b>с 09:00</b></div>
+              <div><span>Ежедневно</span><b>с 09:00 по 21:00</b></div>
             </div>
           </div>
         </div>
@@ -429,38 +435,26 @@
         </a>
       </div>
       <div class="svc-grid">
-        <div class="svc-card reveal">
-          <svg class="icon" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.3 7.8 20 19.5M8.3 16.2 20 4.5"/></svg>
-          <div>
-            <h3>Стрижка</h3>
-            <p>Классическая или трендовая стрижка с учётом формы лица и типа волос.</p>
-            <div class="svc-price">от 1 000 ₽</div>
-          </div>
-        </div>
-        <div class="svc-card reveal">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M7 21c5.2 0 10-4.2 10-11V4l-2.8 1.8L12 3.6 9.8 5.8 7 4v6c0 5.5.6 11 0 11Z"/><path d="M10 14h4"/></svg>
-          <div>
-            <h3>Борода</h3>
-            <p>Моделирование бороды и коррекция формы опасной бритвой.</p>
-            <div class="svc-price">от 800 ₽</div>
-          </div>
-        </div>
-        <div class="svc-card reveal">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M8 3v18M5 3h6M5 21h6M8 7h3M8 11h3M8 15h3"/><path d="M15 4 20 9l-4.5 4.5L13 11Z"/></svg>
-          <div>
-            <h3>Комплекс</h3>
-            <p>Стрижка + борода + уход. Полный сервис для твоего образа.</p>
-            <div class="svc-price">от 1 600 ₽</div>
-          </div>
-        </div>
-        <div class="svc-card reveal">
-          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="10" r="5"/><path d="M9 9.5c.4-.9 1.2-1.7 2.2-2M5 20a7 7 0 0 1 14 0"/></svg>
-          <div>
-            <h3>Детская стрижка</h3>
-            <p>Стрижка для юных джентльменов — с комфортом и стилем.</p>
-            <div class="svc-price">от 800 ₽</div>
-          </div>
-        </div>
+        <a class="svc-card reveal" href="https://dikidi.net/ru/profile/barberxaus_barbershop_1038934" target="_blank" rel="noopener">
+          <h3>Стрижка</h3>
+          <p>Классическая или трендовая стрижка с учётом формы лица и типа волос.</p>
+          <div class="svc-price">от 1 000 ₽</div>
+        </a>
+        <a class="svc-card reveal" href="https://dikidi.net/ru/profile/barberxaus_barbershop_1038934" target="_blank" rel="noopener">
+          <h3>Борода</h3>
+          <p>Моделирование бороды и коррекция формы опасной бритвой.</p>
+          <div class="svc-price">от 800 ₽</div>
+        </a>
+        <a class="svc-card reveal" href="https://dikidi.net/ru/profile/barberxaus_barbershop_1038934" target="_blank" rel="noopener">
+          <h3>Комплекс</h3>
+          <p>Стрижка + борода + уход. Полный сервис для твоего образа.</p>
+          <div class="svc-price">от 1 600 ₽</div>
+        </a>
+        <a class="svc-card reveal" href="https://dikidi.net/ru/profile/barberxaus_barbershop_1038934" target="_blank" rel="noopener">
+          <h3>Детская стрижка</h3>
+          <p>Стрижка для юных джентльменов — с комфортом и стилем.</p>
+          <div class="svc-price">от 800 ₽</div>
+        </a>
       </div>
     </div>
   </section>
@@ -586,12 +580,12 @@
         <div class="review reveal">
           <div class="q" aria-hidden="true">“</div>
           <p>Отличное место с квалифицированными мастерами. Уютно, чисто, стрижка и борода всегда на высоте.</p>
-          <div class="who">— отзыв на 2ГИС</div>
+          <div class="who">— отзыв на Яндекс.Картах</div>
         </div>
         <div class="review reveal">
           <div class="q" aria-hidden="true">“</div>
           <p>Кроме стрижки есть ещё уход за лицом — бонус, которого не ждёшь от барбершопа. Рекомендую!</p>
-          <div class="who">— отзыв на 2ГИС</div>
+          <div class="who">— отзыв на Яндекс.Картах</div>
         </div>
         <div class="review reveal">
           <div class="q" aria-hidden="true">“</div>
@@ -600,10 +594,9 @@
         </div>
         <div class="rating-cell reveal">
           <div class="score">5.0 <span class="stars" aria-hidden="true">★★★★★</span></div>
-          <div class="cap">на основе 250+ отзывов</div>
+          <div class="cap">на основе 250+ отзывов на Яндекс.Картах</div>
           <div class="links">
-            <a href="https://yandex.ru/maps/org/barberkhaus/9896203377/" target="_blank" rel="noopener">Яндекс.Карты</a> ·
-            <a href="https://2gis.ru/saransk/firm/70000001069461279/tab/reviews" target="_blank" rel="noopener">2ГИС</a>
+            <a href="https://yandex.ru/maps/org/barberkhaus/9896203377/" target="_blank" rel="noopener">Читать все отзывы</a>
           </div>
         </div>
       </div>
@@ -628,7 +621,7 @@
           </div>
           <div class="contact-item">
             <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-            <div><b>График</b>Ежедневно с 09:00</div>
+            <div><b>График</b>Ежедневно с 09:00 по 21:00</div>
           </div>
           <div class="contact-item">
             <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
@@ -668,7 +661,7 @@
         </div>
         <div class="footer-item">
           <svg class="icon" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
-          <div><a href="tel:+79022314166">+7 (902) 231-41-66</a><span>ежедневно с 09:00</span></div>
+          <div><a href="tel:+79022314166">+7 (902) 231-41-66</a><span>ежедневно с 09:00 по 21:00</span></div>
         </div>
         <div class="footer-social">
           <a href="https://vk.com/club219708267" target="_blank" rel="noopener" aria-label="ВКонтакте">
